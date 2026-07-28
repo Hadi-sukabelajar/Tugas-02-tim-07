@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #4d6998 0%, #92d8c9 100%);
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(34, 34, 34, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .navbar a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar a:hover {
+            color: #00adb5;
+        }
+
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: #00adb5;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar a:hover::after {
+            width: 100%;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* CARD STYLE */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #00adb5;
+            box-shadow: 0 8px 25px rgba(0, 173, 181, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .header img:hover {
+            transform: scale(1.05);
+        }
+
+        .header-content h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header-content .title {
+            color: #00adb5;
+            font-size: 1.2em;
+            font-weight: 500;
+            background: linear-gradient(45deg, #00adb5, #00d4e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* SECTION TITLE */
+        h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-left: 5px solid #00adb5;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 2px;
+            background: #00adb5;
+        }
+
+        /* LIST */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 12px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        ul li::before {
+            content: '▸';
+            color: #00adb5;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* CONTACT BUTTONS */
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .contact a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* SOCIAL MEDIA COLORS */
+        .whatsapp { background: linear-gradient(45deg, #25D366, #128C7E); }
+        .email { background: linear-gradient(45deg, #555, #333); }
+        .instagram { background: linear-gradient(45deg, #E1306C, #C13584); }
+        .github { background: linear-gradient(45deg, #333, #24292E); }
+        .tiktok { background: linear-gradient(45deg, #000, #690C99); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 10px;
+                padding: 1rem 20px;
+            }
+
+            .navbar a {
+                margin: 5px 0;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .header-content h1 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .contact {
+                flex-direction: column;
+            }
+        }
+
+        /* SMOOTH SCROLL */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#Latar-Belakang"><i class="fas fa-user"></i> Latar Belakang</a>
+            <a href="#pendidikan"><i class="fas fa-graduation-cap"></i> Pendidikan</a>
+            <a href="#skill"><i class="fas fa-code"></i> Skill</a>
+            <a href="#project"><i class="fas fa-project-diagram"></i> Project</a>
+            <a href="#kontak"><i class="fas fa-address-book"></i> Kontak</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="card header">
+            <img src="nurhadi.jpg" alt="Foto Profil Nurhadi Abdul Mughni">
+            <div class="header-content">
+                <h1>Nurhadi Abdul Mughni</h1>
+                <p class="title">X RPL B</p>
+            </div>
+        </div>
+
+        <!-- TENTANG -->
+        <div class="card" id="Latar-Belakang">
+            <h2><i class="fas fa-info-circle"></i> Latar Belakang</h2>
+            <p>Saya adalah seorang Pelajar RPL yang memiliki minat dalam <strong>pengembangan web (HTML, CSS)</strong>, 
+            dan saya memiliki ketertarikan untuk menjadi seorang <strong>Programer</strong> di masa depan.</p>
+        </div>
+
+        <!-- PENDIDIKAN -->
+        <div class="card" id="pendidikan">
+            <h2><i class="fas fa-school"></i> Pendidikan</h2>
+            <ul>
+                <li>SDN SUKAMUKTI <span style="color: #00adb5;">(2016 - 2022)</span></li>
+                <li>SMPN 2 KALIJATI <span style="color: #00adb5;">(2022 - 2025)</span></li>
+                <li>SMKN 2 SBG - Jurusan RPL <span style="color: #00adb5;">(2025 - Sekarang)</span></li>
+            </ul>
+        </div>
+
+        <!-- SKILL -->
+        <div class="card" id="skill">
+            <h2><i class="fas fa-tools"></i> Skill</h2>
+            <ul>
+                <li><i class="fab fa-html5"></i> HTML Dasar</li>
+                <li><i class="fab fa-css3-alt"></i> CSS Dasar</li>
+                <li><i class="fab fa-microsoft"></i> Microsoft Word Dasar</li>
+                <li><i class="fas fa-table"></i> Microsoft Excel Dasar</li>
+            </ul>
+        </div>
+
+        <!-- PROJECT -->
+        <div class="card" id="project">
+            <h2><i class="fas fa-laptop-code"></i> Project</h2>
+            <ul>
+                <li>Website CV Pribadi (Responsive Design)</li>
+                <li>Web Sederhana dengan HTML & CSS</li>
+            </ul>
+        </div>
+
+        <!-- KONTAK -->
+        <div class="card" id="kontak">
+            <h2><i class="fas fa-phone"></i> Kontak</h2>
+            <div class="contact">
+                <a href="https://wa.me/6283101314147" class="whatsapp" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="mailto:amughni082@gmail.com" class="email">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+                <a href="https://www.instagram.com/nurhadi.v1/?hl=en" class="instagram" target="_blank" rel="noopener">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://github.com/Hadi-sukabelajar" class="github" target="_blank" rel="noopener">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://tiktok.com/@nocttxy" class="tiktok" target="_blank" rel="noopener">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
